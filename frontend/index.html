@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J.A.R.V.I.S. V3 - Stark Industries</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@500;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Grid Background -->
+    <div class="overlay-grid" aria-hidden="true"></div>
+    <div class="particles" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- Targeting Reticles -->
+    <div class="reticle top-left" id="ret-tl"></div>
+    <div class="reticle top-right" id="ret-tr"></div>
+    <div class="reticle bottom-left" id="ret-bl"></div>
+    <div class="reticle bottom-right" id="ret-br"></div>
+
+    <div class="hud-container" id="hud">
+        
+        <!-- Left Panel: Systems -->
+        <div class="sci-fi-panel left-panel parallax-el" id="leftPanel" data-speed="0.03">
+            <div class="panel-header">
+                <span>SYSTEM PROTOCOLS</span>
+                <div class="header-line"></div>
+            </div>
+            
+            <div class="data-stream">
+                <div class="data-row"><span>CPU FREQUENCY:</span> <span id="cpuVal" class="cyan-text">0%</span></div>
+                <div class="chart-container"><canvas id="cpuChartCanvas"></canvas></div>
+                
+                <div class="data-row"><span>MEMORY ALLOCATION:</span> <span id="ramVal" class="cyan-text">0%</span></div>
+                <div class="chart-container"><canvas id="ramChartCanvas"></canvas></div>
+                
+                <div class="data-row"><span>NET UPLINK:</span> <span class="cyan-text">SECURE</span></div>
+                <div class="data-row"><span>THERMAL:</span> <span id="thermalStatus" class="cyan-text">NOMINAL</span></div>
+            </div>
+
+            <!-- Decorative Data Stream -->
+            <div class="mini-data">
+                <p>0x7F8C4B: INIT SECURE BOOT</p>
+                <p>0x7F8C4C: LOADING VOICE_MODULE</p>
+                <p>0x7F8C4D: WAKE_WORD CONTROLLER ... OK</p>
+                <p>0x7F8C4E: AWAITING INTERACTION_</p>
+            </div>
+            
+            <div id="temp-warning" class="warning-text hidden">CRITICAL: THERMAL OVERLOAD DETECTED</div>
+        </div>
+
+        <!-- Center: Arc Reactor & Voice Visualizer -->
+        <div class="center-core parallax-el" data-speed="0.01">
+
+            <!-- Angular bracket overlays -->
+            <div class="bracket left-bracket" id="brack-l"></div>
+            <div class="bracket right-bracket" id="brack-r"></div>
+
+            <!-- The Arc Reactor -->
+            <div class="arc-reactor" id="orbStage" data-state="idle" data-emotion="nominal">
+                <div class="ring ring-1"></div>
+                <div class="ring ring-2 dashed"></div>
+                <div class="ring ring-3 dotted"></div>
+                <div class="ring ring-4"></div>
+                <div class="ring ring-5 dashed-thick"></div>
+                <div class="ring ring-6"></div>
+                <div class="ring ring-7"></div>
+                
+                <div class="core-center">
+                    <div class="core-glow"></div>
+                    <div class="core-text">J.A.R.V.I.S</div>
+                </div>
+            </div>
+
+            <!-- Status Text & Audio Visualizer combined -->
+            <div class="status-container" id="statusPill" data-state="ready">
+                <div class="status-text" id="statusText">STANDBY</div>
+                <div class="emotion-pill" id="emotionPill">MOOD: NOMINAL</div>
+                <div class="audio-visualizer" id="soundWaves">
+                    <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                    <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel: Communications -->
+        <div class="sci-fi-panel right-panel parallax-el" id="rightPanel" data-speed="0.03">
+            <div class="stark-branding">
+                <h1>COMMS INTERFACE</h1>
+                <p>MK-LXXXV COGNITIVE UPLINK</p>
+            </div>
+
+            <div class="panel-header">
+                <span>COMMUNICATIONS LOG</span>
+                <div class="header-line"></div>
+            </div>
+            
+            <div id="chat" class="chat-container" aria-live="polite">
+                <div class="msg system">UPLINK SECURE - STANDBY</div>
+            </div>
+            
+            <!-- Manual input -->
+            <div class="input-container">
+                <div class="input-decorator">&gt;</div>
+                <input type="text" id="inputText" placeholder="OVERRIDE COMMAND..." autocomplete="off">
+                <button type="button" class="btn-send" id="btnSend">TRANSMIT</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Control Bar -->
+    <div class="bottom-bar parallax-el" data-speed="0.02">
+        <button type="button" class="icon-circle" id="btnShield" title="Shield Status" aria-label="Shields">
+            <div class="icon-inner shield"></div>
+        </button>
+        <button type="button" class="icon-circle" id="btnNetwork" title="Network Protocol" aria-label="Network">
+            <div class="icon-inner network"></div>
+        </button>
+        <button type="button" class="icon-circle active" id="btnMic" title="Listen with server microphone" aria-label="Microphone">
+            <div class="icon-inner mic"></div>
+        </button>
+        <button type="button" class="icon-circle" id="btnClear" title="Clear conversation memory" aria-label="Clear Memory">
+            <div class="icon-inner clear-mem"></div>
+        </button>
+        <button type="button" class="icon-circle" id="btnPower" title="Power Grid" aria-label="System Reset">
+            <div class="icon-inner power"></div>
+        </button>
+    </div>
+    
+    <script src="/static/script.js"></script>
+</body>
+</html>
