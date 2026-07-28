@@ -1,4 +1,4 @@
-# JARVIS Voice AI Assistant
+# 🤖 JARVIS Voice AI Assistant
 
 Voice-enabled assistant on **Windows**: captures speech (server microphone), sends text to **Google Gemini** (`gemini-2.5-flash`), speaks replies with **pyttsx3**, and runs simple local actions. The **FastAPI** backend exposes a **WebSocket** API and serves a dark-themed web UI.
 
@@ -104,10 +104,35 @@ Notes are saved under `backend/notes/` as timestamped `.txt` files.
 
 ## Troubleshooting
 
-- **GEMINI_API_KEY is missing** — set the key in `.env` and restart the server.
-- **Model / API errors** — the app returns a short fallback message; check billing, key restrictions, and that the account can use **Gemini 2.5 Flash**.
-- **Microphone errors** — grant Windows microphone permission for Python/terminal; install **PyAudio**.
+-## 🔧 Troubleshooting
 
+### GEMINI_API_KEY not found
+
+Create a `.env` file in the project root and add:
+
+```env
+GEMINI_API_KEY=your_api_key_here
+```
+
+Restart the server after updating the API key.
+
+### Microphone not working
+
+- Install PyAudio
+- Allow Windows microphone permissions
+- Ensure the correct microphone is selected
+
+### API Errors
+
+- Verify your API key
+- Check your internet connection
+- Ensure your Gemini API quota is available
+
+### Port Already in Use
+
+If port **8000** is occupied, stop the running process or start the server on another port.
 ## License
 
-Use and modify freely for your own projects.
+## 📄 License
+
+This project is licensed under the MIT License.
